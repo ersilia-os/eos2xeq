@@ -1,0 +1,79 @@
+{
+  "eos_id": "eos2xeq",
+  "slug": "antibiotics-downselection",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "pointers_only",
+  "caveat": "Nothing is trained. One output, is_sim_known_ab, compares the molecule with a fixed list of 559 known antibiotics; the authors do not say where the list comes from.",
+  "licence_note": "NOASSERTION is kept from the October record. The authors' repository has a non-commercial academic licence (Broad Institute), which may also cover the list.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "has_pains",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "PAINS alerts from RDKit; nothing fitted."
+    },
+    {
+      "name": "has_brenk",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Brenk alerts from RDKit; nothing fitted."
+    },
+    {
+      "name": "is_sim_known_ab",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Tanimoto similarity of 0.5 or more to one of the 559 known antibiotics; nothing fitted."
+    },
+    {
+      "name": "nitrofuran_motif",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Fixed substructure pattern; nothing fitted."
+    },
+    {
+      "name": "fluoroquinolone_motif",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Fixed substructure pattern; nothing fitted."
+    },
+    {
+      "name": "carbepenem_motif",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Fixed substructure pattern; nothing fitted."
+    },
+    {
+      "name": "betalactam_motif",
+      "status": "no_training_set",
+      "reason_code": "rules",
+      "reason": "Fixed substructure pattern; nothing fitted."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "known-antibiotics-559",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "559 known antibiotics (559_known_abx.csv), from the authors' repository",
+      "n_compounds": 559,
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The file is part of the model, in model/checkpoints.",
+      "dataset_url": "https://github.com/ersilia-os/eos2xeq/blob/22cc9ab0565102023459b6fdd611ddf0bee0a136/model/checkpoints/559_known_abx.csv",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Identical to downselection/559_known_abx.csv in aartikrish/de-novo-antibiotics (December 2026 review); main.py reads it",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage table)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
